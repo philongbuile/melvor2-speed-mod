@@ -46,7 +46,7 @@ GDScript autoload via `override.cfg`, no game files changed, no loader. Fallback
 - 2026-12-22 20:32 (game worker): in-game test round 1 not started. Melvor2.exe (PID 19224) was already running,
   started by the user at 08:33, thieving Thug Chief; user idle ~210 s, Opera in foreground. Did not close it
   (installer refuses while it runs, and closing the user's live session needs their OK). Backups taken:
-  `C:\Users\Admin\.universal-modder\backups\melvor2-saves\20261222-203152.zip` (save + .bak, taken while the game
+  `%USERPROFILE%\.universal-modder\backups\melvor2-saves\20261222-203152.zip` (save + .bak, taken while the game
   was saving every 10 s) and `...\melvor2-settings\20261222-203153.zip` (override.cfg sha256 69f25846...).
   Restore: `um backup restore melvor2-saves` / `um backup restore melvor2-settings` (see `um backup --help`).
 - 2026-12-22 20:53-21:12 (game worker): user closed the game (process exit 20:52:57, save mtime 20:52:54).
