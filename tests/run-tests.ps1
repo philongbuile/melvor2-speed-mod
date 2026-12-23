@@ -50,8 +50,24 @@ $BlockBegin = '; >>> TimeWarp mod (melvor2-speed-mod) >>>'
 # Samples: the real override.cfg (copied, read-only use) plus synthetic variants.
 $samples = [ordered]@{}
 if (Test-Path -LiteralPath $OverrideSample) {
-    $samples['real-copy'] = [IO.File]::ReadAllBytes($OverrideSample)
-    Write-Host "Real sample: $OverrideSample ($($samples['real-copy'].Length) bytes, sha256 $(Hash $OverrideSample))"
+    $realBytes = [IO.File]::ReadAllBytes($OverrideSample)
+    Write-Host "Real sample: $OverrideSample ($($realBytes.Length) bytes, sha256 $(Hash $OverrideSample))"
+    # When the mod is installed, the real file already carries our block (with self-repair, even after a
+    # quit). Test against the game's own part only: cut the block, including the line break before it.
+    $realText = $Utf8NoBom.GetString($realBytes)
+    $blockEnd = '; <<< TimeWarp mod <<<'
+    $i = $realText.IndexOf($BlockBegin)
+    if ($i -ge 0) {
+        $j = $realText.IndexOf($blockEnd, $i)
+        if ($j -ge 0) {
+            $j += $blockEnd.Length
+            if ($realText.Substring($j).StartsWith("`r`n")) { $j += 2 } elseif ($realText.Substring($j).StartsWith("`n")) { $j += 1 }
+            if ($i -ge 2 -and $realText.Substring($i - 2, 2) -eq "`r`n") { $i -= 2 } elseif ($i -ge 1 -and $realText[$i - 1] -eq "`n") { $i -= 1 }
+            $realText = $realText.Substring(0, $i) + $realText.Substring($j)
+            Write-Host "  (the mod's block was removed from the copy; testing the game's own part)"
+        }
+    }
+    $samples['real-copy'] = $Utf8NoBom.GetBytes($realText)
 } else { Write-Host "No real sample at $OverrideSample; synthetic samples only." }
 $samples['crlf'] = $Utf8NoBom.GetBytes("config_version=5`r`n`r`n[display]`r`n`r`nwindow/size/mode=0`r`n`r`n")
 $samples['lf-no-final-newline'] = $Utf8NoBom.GetBytes("config_version=5`n`n[display]`nwindow/size/mode=2")

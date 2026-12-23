@@ -159,11 +159,14 @@ func _build_label() -> void:
 	_label.add_theme_color_override("font_outline_color", Color(0, 0, 0))
 	_label.add_theme_constant_override("outline_size", 4)
 	_label.modulate.a = 0.75
-	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_label.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	_label.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	# Centered in the game's bottom bar: its middle is empty, while the right end
+	# holds the music and notes buttons and the left end the action tracker.
+	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_label.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	_label.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_label.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	_label.offset_right = -8
+	_label.offset_left = 0
+	_label.offset_right = 0
 	_label.offset_bottom = -4
 	_label.visible = false
 	_layer.add_child(_label)

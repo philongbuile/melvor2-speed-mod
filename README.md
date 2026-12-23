@@ -62,7 +62,7 @@ the next time the game starts.
 
 The keys are matched by position (the two keys right of `P`, and the one above `Enter` on a US keyboard),
 so they work on other layouts too. `AltGr` does not count. Hotkeys are ignored for the first 5 seconds after
-the game starts. The game always starts at x1. A small label in the bottom-right corner shows the speed and
+the game starts. The game always starts at x1. A small label centered in the bottom bar shows the speed and
 the measured speed while it is above x1.
 
 ## Notes and limits
